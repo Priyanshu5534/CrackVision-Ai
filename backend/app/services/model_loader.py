@@ -8,11 +8,17 @@ sys.path.append(BASE_DIR)
 
 from models.unet import UNet
 
+# Auto-download weights if missing (for cloud deployment)
+from app.services.weight_downloader import download_weights
+
 seg_model = None
 det_model = None
 
 def load_models():
     global seg_model, det_model
+
+    # Ensure weights are available (downloads from GitHub Releases if missing)
+    download_weights()
     
     seg_weights = os.path.join(BASE_DIR, "weights", "best_segmentation.pt")
     det_weights = os.path.join(BASE_DIR, "weights", "best_detection.pt")
