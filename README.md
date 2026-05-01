@@ -97,7 +97,7 @@ flowchart LR
 ### 1️⃣ Clone the Repository
 
 ```bash
-git clone https://github.com/<your-username>/CrackVision-AI.git
+git clone https://github.com/Priyanshu5534/CrackVision-AI.git
 cd CrackVision-AI
 ```
 
