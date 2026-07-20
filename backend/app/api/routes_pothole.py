@@ -19,7 +19,7 @@ from backend.app.core.config import settings
 
 router = APIRouter()
 DB_PATH = settings.db_path
-UPLOADS_DIR = os.path.join(BASE_DIR, "backend", "storage", "uploads")
+UPLOADS_DIR = os.path.join(settings.storage_dir, "uploads")
 
 @router.post("/report-pothole")
 async def report_pothole(

@@ -8,7 +8,11 @@ import urllib.request
 import sys
 
 BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
-WEIGHTS_DIR = os.path.join(BASE_DIR, "weights")
+if BASE_DIR not in sys.path:
+    sys.path.append(BASE_DIR)
+
+from app.core.config import settings
+WEIGHTS_DIR = settings.weights_dir
 
 # GitHub Release download URLs (update tag if you create a new release)
 GITHUB_REPO = "Priyanshu5534/CrackVision-AI"
@@ -26,12 +30,17 @@ def download_weights():
 
     for filename, url in WEIGHT_FILES.items():
         filepath = os.path.join(WEIGHTS_DIR, filename)
+        local_filepath = os.path.join(BASE_DIR, "weights", filename)
+
+        if os.path.exists(local_filepath) and os.path.getsize(local_filepath) > 10_000:
+            print(f"✅ Weight file already exists locally: {filename} ({os.path.getsize(local_filepath)/1e6:.1f} MB)")
+            continue
 
         if os.path.exists(filepath) and os.path.getsize(filepath) > 10_000:
             print(f"✅ Weight file already exists: {filename} ({os.path.getsize(filepath)/1e6:.1f} MB)")
             continue
 
-        print(f"⬇️  Downloading {filename} from GitHub Releases...")
+        print(f"⬇️  Downloading {filename} from GitHub Releases to {filepath}...")
         try:
             urllib.request.urlretrieve(url, filepath)
             size_mb = os.path.getsize(filepath) / 1e6
@@ -50,3 +59,4 @@ def download_weights():
 
 if __name__ == "__main__":
     download_weights()
+

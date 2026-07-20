@@ -7,6 +7,7 @@ from fastapi.responses import RedirectResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from app.api.routes import router as api_router
+from app.core.config import settings
 from app.db.sqlite import init_db, seed_demo_history_if_empty
 
 
@@ -33,7 +34,7 @@ def create_app() -> FastAPI:
     @app.on_event("startup")
     def _startup() -> None:
         # Ensure storage directories exist (important for Docker/cloud deploy)
-        storage_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "storage"))
+        storage_dir = settings.storage_dir
         os.makedirs(os.path.join(storage_dir, "uploads"), exist_ok=True)
         os.makedirs(os.path.join(storage_dir, "outputs"), exist_ok=True)
         init_db()
@@ -54,13 +55,13 @@ def create_app() -> FastAPI:
             return RedirectResponse(url="/frontend/")
 
     # ✅ STORAGE SERVING
-    BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-    storage_dir = os.path.join(BASE_DIR, "storage")
-
+    storage_dir = settings.storage_dir
+    os.makedirs(storage_dir, exist_ok=True)
     if os.path.isdir(storage_dir):
         app.mount("/storage", StaticFiles(directory=storage_dir), name="storage")
 
     return app
+
 
 
 app = create_app()

@@ -1,0 +1,9 @@
+[project]
+name = "crackvision-ai"
+version = "0.1.0"
+description = "AI-powered road health monitoring platform"
+readme = "README.md"
+requires-python = ">=3.9"
+
+[tool.vercel]
+entrypoint = "backend.app.main:app"
