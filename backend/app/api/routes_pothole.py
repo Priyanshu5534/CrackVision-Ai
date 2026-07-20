@@ -53,6 +53,7 @@ async def report_pothole(
     det_percent = 0.0
     seg_percent = 0.0
     
+    model_loader.load_models()
     # Method 1: YOLO Detection — bounding box area ratio
     if model_loader.det_model:
         img_rgb = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)

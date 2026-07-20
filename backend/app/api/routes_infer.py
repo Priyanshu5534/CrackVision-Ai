@@ -23,6 +23,7 @@ router = APIRouter()
 
 @router.post("/predict-segmentation")
 async def predict_seg(file: UploadFile = File(...)):
+    model_loader.load_models()
     if model_loader.seg_model is None:
         return JSONResponse({"error": "Segmentation model not loaded"}, status_code=500)
     
@@ -75,7 +76,9 @@ async def predict_seg(file: UploadFile = File(...)):
 
 @router.post("/detect-rdd")
 async def detect(file: UploadFile = File(...)):
+    model_loader.load_models()
     if model_loader.det_model is None:
+
         return JSONResponse({"error": "Detection model not loaded"}, status_code=500)
     
     contents = await file.read()
